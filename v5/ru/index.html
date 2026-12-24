@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#072725">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'%3E%3Crect width='64' height='64' rx='12' fill='%230C3B38'/%3E%3Cg stroke='%23F5F0E6'%3E%3Cpath d='M20 24H44L54 34L32 58L10 34Z'/%3E%3Cpath d='M10 34H54'/%3E%3C/g%3E%3Cg stroke='%23EE7A3F'%3E%3Cpath d='M24 24C22 12 33 7 44 8'/%3E%3Cpath d='M32 24C31 15 40 11 51 13'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://ALANADI/ru/">
+<link rel="alternate" hreflang="tr" href="https://ALANADI/">
+<link rel="alternate" hreflang="en" href="https://ALANADI/en/">
+<link rel="alternate" hreflang="de" href="https://ALANADI/de/">
+<link rel="alternate" hreflang="ru" href="https://ALANADI/ru/">
+<link rel="alternate" hreflang="ar" href="https://ALANADI/ar/">
+<link rel="alternate" hreflang="x-default" href="https://ALANADI/">
+<meta property="og:title" content="Jewel Hair Clinic | Пересадка волос в Стамбуле, Özlem Çakar">
+<meta property="og:locale" content="ru_RU">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Jewel Hair Clinic | Пересадка волос в Стамбуле, Özlem Çakar</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Пересадка волос в Стамбуле. Проследите разметку линии роста, забор графтов, пересадку и 12 месяцев роста на 3D-модели головы.">
+<script>(function(){var r=document.documentElement;r.classList.add('js-motion');var red=matchMedia('(prefers-reduced-motion: reduce)').matches,gl=false;try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!red&&gl){r.classList.add('has3d');setTimeout(function(){if(!window.__sahneHazir)r.classList.remove('has3d')},9000)}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+/*
+VOICE:   titiz
+IDEA:    ameliyathane lambası altındaki planlama büstü. Sayfa bir döner tabla gibi davranır,
+         baş kaydırdıkça döner ve ekimin dört adımı üzerinde gösterilir.
+PICTURE: ilk ekranın yarısını dolduran üç boyutlu baş (WebGL), açılmazsa aynı sahnenin fotoğrafı
+COLOUR:  ameliyat örtüsü yeşili (baskın), porselen (destek), Özlem'in forma turuncusu (vurgu)
+TYPE:    Anybody (başlık, genişlik ekseni hareketli) + Onest (gövde)
+
+HAREKET PLANI
+Vay anı:  1) kaydırmayla dönen baş: çizgi çizilir, kökler uçar ve konunca parlar, saç uzar
+          2) hero başlığının satır satır açılması
+Roller:   başlık = satır maskesi, fotoğraf = perde, ikinci fotoğraf = paralaks, tedavi satırı = harf genişlemesi
+Etkileşim: buton mıknatısı ve satır hover, yalnızca farede
+Yasak:    sayan istatistik, zıplayan easing, her bölümde aynı belirme
+
+Yerleşim: tam ekran yapışkan sahne (metin solda, baş sağda), ardından porselen zeminde asimetrik fotoğraf ızgarası
+*/
+:root{
+  --drape:#0C3B38; --drape-koyu:#072725; --lamba:#1C5F57;
+  --porselen:#EEF1EE; --ink:#0A1F1D; --ink-yumusak:#3D524F;
+  --forma:#B8461A; --forma-isik:#EE7A3F; --kalem:#F5F0E6; --kalem-soluk:#B9CBC5;
+  --baslik:"Anybody","Arial Narrow","Segoe UI",system-ui,sans-serif;
+  --govde:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-inout:cubic-bezier(.77,0,.175,1);
+  --t-fast:180ms; --t-base:320ms; --t-slow:900ms;
+  --kenar-l:max(clamp(16px,4.5vw,72px),env(safe-area-inset-left,0px));
+  --kenar-r:max(clamp(16px,4.5vw,72px),env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--drape-koyu);color:var(--kalem);font-family:var(--govde);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.sayfa{overflow-x:clip;font-family:var(--govde)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forma-isik);outline-offset:3px}
+.ic{padding-left:var(--kenar-l);padding-right:var(--kenar-r)}
+h1,h2{font-family:var(--baslik);font-weight:800;font-stretch:118%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.js-motion [data-split]{visibility:hidden}
+.js-motion [data-reveal]{opacity:0}
+
+/* Üst çubuk */
+header{position:fixed;z-index:20;left:0;right:0;top:env(safe-area-inset-top,0px);padding:12px var(--kenar-r) 0 var(--kenar-l);transition:transform var(--t-base) var(--ease-out);pointer-events:none}
+header.is-hidden{transform:translateY(-130%)}
+.cubuk{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;background:color-mix(in srgb,var(--drape-koyu) 88%,transparent);border:1px solid color-mix(in srgb,var(--kalem) 16%,transparent);border-radius:14px;padding:8px 8px 8px 20px}
+.ad{white-space:nowrap;font-family:var(--baslik);font-weight:700;font-stretch:110%;font-size:1.05rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cubuk nav{display:flex;gap:28px;font-size:.95rem}
+.cubuk nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--kalem-soluk);transition:color var(--t-fast)}
+.cubuk nav a:hover{color:var(--kalem)}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--forma);color:var(--kalem);font-weight:600;text-decoration:none;transition:background var(--t-fast)}
+.dugme:hover{background:#9C3913}
+.dugme.acik-zemin{background:var(--kalem);color:var(--ink)}
+.dugme.acik-zemin:hover{background:#fff}
+@media (max-width:1080px){.cubuk nav{display:none}}
+@media (max-width:820px){.sag .dugme{display:none}.cubuk{padding-left:16px}.cubuk .dugme{white-space:nowrap;min-height:44px;padding:0 14px;font-size:.9rem}}
+
+/* Sahne: önce 3B'siz hali (yedek), sonra .has3d */
+.sahne{position:relative;background:var(--drape)}
+.sahne-ic{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px clamp(24px,5vw,80px);padding:130px var(--kenar-r) 72px var(--kenar-l);background:radial-gradient(70% 60% at 70% 30%,var(--lamba) 0%,var(--drape) 48%,var(--drape-koyu) 100%)}
+#bas{display:none}
+.poster{grid-column:2;grid-row:1 / span 6;position:sticky;top:104px;align-self:start;width:100%;height:auto;border-radius:0 0 0 96px}
+.adim,.sahne-not{grid-column:1}
+.adim{max-width:34rem;display:grid;gap:18px;justify-items:start}
+.adim h1{font-size:clamp(2.5rem,6.4vw,6.2rem)}
+.adim h2{font-size:clamp(2.1rem,4.6vw,4.4rem)}
+.adim p{color:var(--kalem-soluk);max-width:30rem;font-size:1.08rem}
+.sira{font-family:var(--baslik);font-weight:600;font-stretch:130%;color:var(--forma-isik);font-size:1rem}
+.kaydir{display:none}
+.ay{font-family:var(--baslik);font-weight:800;font-stretch:140%;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1;color:var(--forma-isik);font-variant-numeric:tabular-nums}
+.sahne-not{font-size:.82rem;color:var(--kalem-soluk)}
+.ray{display:none}
+.sekil,.adim p.kucuk-not,.ay-kay{display:none}
+.has3d .hazir .sekil{display:flex;flex-wrap:wrap;gap:8px}
+.sekil button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--kalem) 55%,transparent);background:transparent;color:var(--kalem);cursor:pointer;transition:background var(--t-fast),color var(--t-fast)}
+.sekil button[aria-pressed=true]{background:var(--kalem);color:var(--ink);border-color:var(--kalem)}
+.has3d .hazir .adim p.kucuk-not{display:block;font-size:.85rem}
+.has3d .hazir .ay-kay{display:block;width:min(320px,100%)}
+.ay-kay input{width:100%;height:44px;accent-color:var(--forma-isik)}
+.has3d #bas{touch-action:pan-y;cursor:grab}
+
+.has3d .sahne{height:620vh}
+.has3d .sahne-ic{position:sticky;top:0;height:100vh;height:100svh;display:block;padding:0;overflow:hidden}
+.has3d #bas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.has3d .hazir #bas{opacity:1}
+.has3d .poster{display:none}
+.has3d .adim{position:absolute;left:var(--kenar-l);top:50%;width:min(44%,34rem);translate:0 calc(-50% + 30px);opacity:0;pointer-events:none;transition:opacity .22s ease,translate .8s var(--ease-out)}
+.has3d .adim.acik{opacity:1;translate:0 -50%;pointer-events:auto;transition:opacity .5s ease .26s,translate .8s var(--ease-out) .26s}
+.has3d .kaydir{display:flex;align-items:center;gap:12px;color:var(--kalem-soluk);font-size:.92rem}
+.has3d .kaydir::before{content:"";width:1px;height:44px;background:linear-gradient(var(--kalem),transparent);animation:akis 2.2s var(--ease-inout) infinite;transform-origin:top}
+@keyframes akis{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.has3d .sahne-not{position:absolute;left:var(--kenar-l);bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.has3d .ray{display:block;position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--kalem) 12%,transparent)}
+.has3d .ray i{display:block;height:100%;background:var(--forma-isik);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:820px){
+  .sahne-ic{grid-template-columns:minmax(0,1fr);padding-top:96px;background:radial-gradient(90% 50% at 50% 26%,var(--lamba) 0%,var(--drape) 50%,var(--drape-koyu) 100%)}
+  .poster{grid-column:1;grid-row:auto;position:static;max-height:52vh;object-fit:cover;object-position:50% 20%}
+  .has3d .sahne-ic::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(transparent,var(--drape-koyu) 46%);pointer-events:none}
+  .has3d .adim{z-index:2;top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));right:var(--kenar-r);width:auto;translate:0 26px;gap:12px}
+  .has3d .adim.acik{translate:0 0}
+  .has3d .sahne-not{z-index:2;font-size:.74rem;max-width:50%}
+  .has3d .kaydir::before{height:28px}
+}
+
+/* Kayan bant */
+.marquee{overflow:hidden;background:var(--forma);color:var(--kalem);padding-block:18px}
+.marquee-inner{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;font-family:var(--baslik);font-weight:700;font-stretch:150%;font-size:clamp(1.3rem,2.6vw,2.2rem);white-space:nowrap}
+.marquee-inner span:nth-child(even){font-stretch:60%;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Özlem */
+.ozlem{background:var(--porselen);color:var(--ink);padding-block:clamp(88px,12vw,190px)}
+.ozlem .ic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(36px,5vw,72px)}
+.ozlem h2{grid-column:1/-1;font-size:clamp(2.7rem,9.6vw,9.4rem);font-stretch:125%;line-height:.96}
+.ozlem h2 em{font-style:normal;color:var(--forma)}
+.oz-foto{grid-column:1/7;aspect-ratio:4/5;overflow:hidden;border-radius:0 0 0 clamp(60px,9vw,140px);max-width:100%}
+.oz-foto img,.oz-kucuk-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.oz-foto img{object-position:50% 12%}
+.oz-yan{grid-column:8/13;display:grid;gap:clamp(32px,4vw,56px);align-content:end;min-width:0}
+.oz-yan p{max-width:26rem;color:var(--ink-yumusak)}
+.oz-yan .buyuk{font-size:1.25rem;color:var(--ink);font-weight:500}
+.bekleyen{border-left:3px solid var(--forma);padding-left:16px;font-size:.95rem}
+.oz-kucuk{margin:0;min-width:0}
+.oz-kucuk-foto{aspect-ratio:5/6;overflow:hidden;border-radius:0 clamp(40px,5vw,72px) 0 0;max-width:100%}
+.oz-kucuk-foto img{object-position:60% 30%}
+.oz-kucuk figcaption{margin-top:10px;font-size:.9rem;color:var(--ink-yumusak)}
+@media (max-width:820px){.oz-foto,.oz-yan{grid-column:1/-1}}
+
+/* Tedaviler */
+.ted{background:var(--porselen);color:var(--ink);padding-bottom:clamp(88px,12vw,190px)}
+.ted h2{font-size:clamp(2rem,4.4vw,3.8rem);margin-bottom:clamp(28px,4vw,56px)}
+.ted li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:clamp(16px,2.2vw,28px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);text-decoration:none;transition:padding .6s var(--ease-out),color var(--t-fast)}
+.ted li:last-child a{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.ted .t-ad{font-family:var(--baslik);font-weight:700;font-stretch:92%;font-size:clamp(1.7rem,5vw,4.4rem);line-height:1.05;transition:font-stretch .7s var(--ease-out)}
+.ted .t-ne{color:var(--ink-yumusak);font-size:1rem}
+@media (hover:hover){.ted li a:hover{color:var(--forma);padding-left:18px}.ted li a:hover .t-ad{font-stretch:132%}}
+
+/* İletişim */
+.iletisim{background:var(--forma);color:var(--kalem);padding-block:clamp(80px,11vw,170px)}
+.iletisim .ic{display:grid;gap:28px;justify-items:start}
+.iletisim h2{font-size:clamp(2.5rem,8.6vw,8.4rem);font-stretch:112%}
+.iletisim p{max-width:34rem;font-size:1.15rem}
+.tel{font-family:var(--baslik);font-weight:600;font-size:1.2rem;user-select:all}
+
+.sag{display:flex;align-items:center;gap:10px}
+.dil{font:inherit;font-size:.9rem;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--kalem) 30%,transparent);background:var(--drape-koyu);color:var(--kalem);max-width:9.5rem;cursor:pointer}
+.cubuk nav{gap:clamp(14px,1.8vw,28px)}
+.karsilama{background:var(--drape-koyu);color:var(--kalem);padding-block:clamp(80px,10vw,160px)}
+.karsilama .ic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.kar-bas{display:grid;gap:18px}.kar-bas h2{font-size:clamp(2rem,4.4vw,3.8rem)}.kar-bas p,.rota p{color:var(--kalem-soluk);max-width:30rem}
+.rota li{position:relative;padding-block-end:36px;padding-inline-start:48px}
+.rota li::before{content:"";position:absolute;inset-inline-start:6px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--forma-isik)}
+.rota li::after{content:"";position:absolute;inset-inline-start:13px;top:30px;bottom:-4px;width:2px;background:color-mix(in srgb,var(--kalem) 28%,transparent)}
+.rota li:last-child{padding-block-end:0}.rota li:last-child::after{display:none}
+.rota h3{font-family:var(--baslik);font-weight:700;font-stretch:112%;font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1.15;margin:0 0 6px}
+.kar-not{grid-column:2;font-size:.9rem;color:var(--kalem-soluk)}
+@media (max-width:820px){.karsilama .ic{grid-template-columns:minmax(0,1fr)}.kar-not{grid-column:1}}
+.marquee{direction:ltr}
+.sayfa:not([lang=tr]) h1,.sayfa:not([lang=tr]) h2,.sayfa:not([lang=tr]) h3,.sayfa:not([lang=tr]) .t-ad{overflow-wrap:anywhere;hyphens:auto}
+.sayfa[lang=de] .t-ad,.sayfa[lang=ru] .t-ad{font-size:clamp(1.2rem,3.2vw,2.8rem)}
+.sayfa[lang=de] .adim h1{font-size:clamp(1.9rem,4vw,3.9rem)}.sayfa[lang=en] .adim h1{font-size:clamp(2.1rem,4.9vw,4.7rem)}.sayfa[lang=de] .iletisim h2{font-size:clamp(2.2rem,7.4vw,7.2rem)}
+.sayfa[lang=ru]{--baslik:"Unbounded","Segoe UI",system-ui,sans-serif}
+.sayfa[lang=ru] h1,.sayfa[lang=ru] h2{font-stretch:100%;letter-spacing:-.02em;line-height:1.1}
+.sayfa[lang=ru] .adim h1{font-size:clamp(1.7rem,3.9vw,3.7rem)}.sayfa[lang=ru] .adim h2{font-size:clamp(1.45rem,2.9vw,2.8rem)}
+.sayfa[lang=ru] .ozlem h2{font-size:clamp(1.8rem,5.6vw,5.4rem)}.sayfa[lang=ru] .iletisim h2{font-size:clamp(1.7rem,5vw,4.8rem)}
+.sayfa[lang=ru] .kar-bas h2,.sayfa[lang=ru] .sonuc h2,.sayfa[lang=ru] .sss h2,.sayfa[lang=ru] .ted h2{font-size:clamp(1.5rem,3.2vw,2.8rem)}
+.sayfa[lang=ru] .marquee-inner{font-size:clamp(1rem,1.9vw,1.6rem)}.sayfa[lang=ru] .sira,.sayfa[lang=ru] .ay{font-stretch:100%}
+.sayfa[lang=ar]{--baslik:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;--govde:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.sayfa[lang=ar] h1,.sayfa[lang=ar] h2,.sayfa[lang=ar] h3,.sayfa[lang=ar] .t-ad,.sayfa[lang=ar] .ay,.sayfa[lang=ar] .marquee-inner{letter-spacing:0;line-height:1.35}
+.sayfa[lang=ar] .adim h1{font-size:clamp(2rem,4.8vw,4.6rem)}.sayfa[lang=ar] .ozlem h2{font-size:clamp(2.1rem,6.6vw,6.2rem)}.sayfa[lang=ar] .iletisim h2{font-size:clamp(2rem,5.8vw,5.4rem)}
+.sonuc{background:var(--drape);color:var(--kalem);padding-block:clamp(80px,10vw,160px)}
+.sonuc .ic,.sss .ic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.sonuc h2,.sss h2{font-size:clamp(2rem,4.4vw,3.8rem)}
+.sonuc li{padding:20px 0;border-top:1px solid color-mix(in srgb,var(--kalem) 22%,transparent);font-size:clamp(1.1rem,1.7vw,1.45rem)}
+.sonuc li:last-child{border-bottom:1px solid color-mix(in srgb,var(--kalem) 22%,transparent)}
+.sss{background:var(--porselen);color:var(--ink);padding-block:clamp(80px,10vw,160px)}
+.sss details{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.sss details:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.sss summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:14px 0;font-weight:600;font-size:1.12rem;line-height:1.35}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--forma),var(--forma)) 50%/14px 2px no-repeat,linear-gradient(var(--forma),var(--forma)) 50%/2px 14px no-repeat;transition:transform .5s var(--ease-out)}
+.sss details[open] summary::after{transform:rotate(135deg)}
+.sss details p{padding:0 0 22px;max-width:62ch;color:var(--ink-yumusak)}
+@media (max-width:820px){.sonuc .ic,.sss .ic{grid-template-columns:minmax(0,1fr)}}
+.alt-nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:14px}
+.alt-nav a{color:var(--kalem);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.alt-nav a:hover{color:var(--forma-isik)}
+@view-transition{navigation:auto}
+.ad{gap:10px}.ad .logo{width:34px;height:34px;flex:none}.ad b{font-weight:400;font-stretch:90%}
+.ozlem{--logo-tel:var(--forma)}
+.yaklasim{margin:0;display:grid}
+.yaklasim div{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.yaklasim dt{font-weight:600}.yaklasim dd{margin:2px 0 0;color:var(--ink-yumusak)}
+.oz-seri{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:end}
+.oz-seri figure{margin:0;min-width:0}.oz-seri figcaption{margin-top:10px;font-size:.9rem;color:var(--ink-yumusak)}
+.oz-genis{aspect-ratio:4/3;overflow:hidden;max-width:100%}.oz-dik{aspect-ratio:5/6;overflow:hidden;border-radius:0 0 clamp(40px,6vw,96px) 0;max-width:100%}
+.oz-seri img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.oz-seri{grid-template-columns:minmax(0,1fr)}}
+.sss-bas{display:grid;gap:16px;justify-items:start}.sss-bas p{color:var(--ink-yumusak);max-width:22rem}
+.randevu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 18px;width:min(100%,46rem);align-items:end}
+.randevu .dugme,.randevu .kucuk{grid-column:1/-1;justify-self:start}.iletisim p.kucuk{font-size:.88rem}
+.alan{display:grid;gap:6px;min-width:0}.alan label{font-weight:500}
+.alan input{font:inherit;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--kalem);background:transparent;color:var(--kalem);width:100%;min-width:0;color-scheme:dark}
+.konu select{font:inherit;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--kalem);background:transparent;color:var(--kalem);width:100%;max-width:100%}
+.konu select option{color:var(--ink);background:var(--kalem)}
+.hizli{position:fixed;z-index:25;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:end}
+.hizli-wa,.hizli-soru{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:26px;text-decoration:none;cursor:pointer;box-shadow:0 6px 22px rgba(4,22,20,.35)}
+.hizli-wa{background:#1F7A4D;color:#fff;border:0}.hizli-wa:hover{background:#17623D}
+.hizli-soru{background:var(--kalem);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);min-height:44px;padding:0 16px;font-size:.92rem}
+@media (max-width:820px){.hizli-soru{display:none}.hizli-wa{padding:0 16px}}
+.asistan{position:fixed;z-index:30;inset:auto max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) auto;margin:0;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 32px));padding:0;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:18px 18px 4px 18px;background:var(--porselen);color:var(--ink);box-shadow:0 18px 60px rgba(4,22,20,.45);overflow:hidden}
+.asistan[open]{display:flex;flex-direction:column}
+.as-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 12px 14px 18px;background:var(--drape);color:var(--kalem)}
+.as-ust strong{display:block;font-family:var(--baslik);font-stretch:112%}.as-ust span{font-size:.82rem;color:var(--kalem-soluk)}
+#as-kapat{font:inherit;font-size:1.5rem;line-height:1;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--kalem);cursor:pointer}
+.as-not{font-size:.8rem;color:var(--ink-yumusak);padding:10px 18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.as-log{flex:1;min-height:120px;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.as-log p{max-width:85%;padding:9px 13px;border-radius:14px;font-size:.95rem;line-height:1.45}
+.as-log .o{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.as-log .ben{background:var(--drape);color:var(--kalem);align-self:flex-end;border-bottom-right-radius:4px}
+.as-hizli{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.as-hizli button{font:inherit;font-size:.88rem;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;color:var(--ink);cursor:pointer}
+.as-hizli button:hover{background:var(--ink);color:var(--kalem)}
+#as-form{display:flex;gap:8px;padding:0 18px 12px}#as-girdi{flex:1;min-width:0;font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:#fff;color:var(--ink)}
+#as-form .dugme{min-height:44px;padding:0 16px}
+.as-wa{display:block;padding:12px 18px 16px;font-weight:600;color:#17623D}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:820px){.ad span{display:grid;font-size:.82rem;line-height:1.08}.ad .logo{width:30px;height:30px}}
+footer{background:var(--ink);color:var(--kalem-soluk);font-size:.88rem;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .ic{display:grid;gap:10px}
+footer p{max-width:60rem}
+
+@media (prefers-reduced-motion:reduce){.marquee-inner{animation:none}.kaydir::before{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&display=swap">
+</head>
+<body>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://ALANADI/#klinik", "name": "Jewel Hair Clinic", "url": "https://ALANADI/", "telephone": "+905530220785", "address": {"@type": "PostalAddress", "streetAddress": "[АДРЕС КЛИНИКИ], Стамбул", "addressLocality": "İstanbul", "addressCountry": "TR"}, "availableService": [{"@type": "MedicalProcedure", "name": "Пересадка волос FUE", "url": "https://ALANADI/ru/peresadka-volos-fue/"}, {"@type": "MedicalProcedure", "name": "Пересадка волос DHI", "url": "https://ALANADI/ru/peresadka-volos-dhi/"}, {"@type": "MedicalProcedure", "name": "Пересадка волос у женщин", "url": "https://ALANADI/ru/peresadka-volos-u-zhenshchin/"}, {"@type": "MedicalProcedure", "name": "Пересадка бороды", "url": "https://ALANADI/ru/peresadka-borody/"}, {"@type": "MedicalProcedure", "name": "Пересадка бровей", "url": "https://ALANADI/ru/peresadka-brovey/"}]}, {"@type": "WebSite", "@id": "https://ALANADI/#site", "url": "https://ALANADI/", "name": "Jewel Hair Clinic", "inLanguage": "ru"}, {"@type": "FAQPage", "@id": "https://ALANADI/#sss", "mainEntity": [{"@type": "Question", "name": "Кому подходит пересадка волос?", "acceptedAnswer": {"@type": "Answer", "text": "Её рассматривают при достаточной донорской зоне и известной причине выпадения. Окончательное решение принимает врач на осмотре."}}, {"@type": "Question", "name": "Что лучше: FUE или DHI?", "acceptedAnswer": {"@type": "Answer", "text": "Ни один метод не лучше для всех. В обоих графты берут по одному; различие в способе пересадки. Выбор зависит от зоны поредения и имеющихся волос."}}, {"@type": "Question", "name": "Можно ли определить число графтов по фото?", "acceptedAnswer": {"@type": "Answer", "text": "Фото дают предварительное представление. Точное число становится известно после измерения донорской зоны на осмотре."}}, {"@type": "Question", "name": "Когда растут пересаженные волосы?", "acceptedAnswer": {"@type": "Answer", "text": "В первые недели волосы выпадают. Новые обычно появляются на третьем или четвёртом месяце, результат формируется примерно за 12 месяцев."}}, {"@type": "Question", "name": "Что отправить для предварительной оценки?", "acceptedAnswer": {"@type": "Answer", "text": "Достаточно трёх чётких фото: спереди, сверху и сзади. Укажите также заболевания и принимаемые лекарства."}}]}]}</script>
+<div class="sayfa" lang="ru">
+<header>
+  <div class="cubuk">
+    <a class="ad" href="#ust" aria-label="Jewel Hair Clinic, sayfa başı"><svg class="logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6"><path d="M20 24H44L54 34L32 58L10 34Z"/><path d="M10 34H54M20 24L26 34L32 24L38 34L44 24M26 34L32 58L38 34"/></g><g stroke="var(--logo-tel,#EE7A3F)" stroke-width="2.6"><path d="M24 24C22 12 33 7 44 8"/><path d="M32 24C31 15 40 11 51 13"/><path d="M40 24C40 19 46 16 55 18"/></g></svg><span>Jewel <b>Hair Clinic</b></span></a>
+    <nav aria-label="Главное меню"><a href="#ust">Этапы</a><a href="#ozlem">Özlem</a><a href="#tedaviler">Процедуры</a><a href="#karsilama">Встреча</a><a href="#sss">Вопросы</a><a href="#iletisim">Контакты</a></nav>
+    <div class="sag"><select class="dil" id="dil" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ru" selected>Русский</option><option value="ar">العربية</option></select><a class="dugme" href="#iletisim">Запросить оценку</a></div>
+  </div>
+</header>
+
+<main>
+<section class="sahne hero" id="ust" aria-label="Saç ekiminin adımları">
+  <div class="sahne-ic" data-adim="0">
+    <img class="poster" src="../img/bas-poster.webp" width="800" height="900" alt="Ekim sonrası saçları uzamış üç boyutlu baş modeli, temsili" onerror="this.remove()">
+    <canvas id="bas" aria-hidden="true"></canvas>
+
+    <div class="adim acik" data-i="0">
+      <h1 data-split>Берём по одному, пересаживаем по одному.</h1>
+      <p>Проследите четыре этапа пересадки волос на этой модели.</p>
+      <a class="dugme" data-magnetic href="#iletisim">Запросить оценку</a>
+      <span class="kaydir" aria-hidden="true">Прокрутите вниз, поворачивайте голову мышью</span>
+    </div>
+    <div class="adim" data-i="1">
+      <span class="sira">Этап 1</span>
+      <h2>Сначала рисуют линию роста.</h2>
+      <p>Перед процедурой линию роста намечают карандашом: с учётом пропорций лица и возраста, вместе с вами.</p>
+      <div class="sekil" role="group" aria-label="Ön hat biçimi"><button type="button" data-sekil="duz" aria-pressed="false">Прямая</button><button type="button" data-sekil="yuvarlak" aria-pressed="true">Округлая</button><button type="button" data-sekil="m" aria-pressed="false">С открытыми висками</button></div>
+      <p class="kucuk-not">Выберите форму, и линия с волосами изменятся. Это иллюстрация; настоящую линию определяют на осмотре.</p>
+    </div>
+    <div class="adim" data-i="2">
+      <span class="sira">Этап 2</span>
+      <h2>Графты берут с затылка.</h2>
+      <p>Графты по одному берут с затылка, где волосы устойчивы к выпадению. Процедура проходит под местной анестезией.</p>
+    </div>
+    <div class="adim" data-i="3">
+      <span class="sira">Этап 3</span>
+      <h2>Пересаживают в зону поредения.</h2>
+      <p>Каждый графт ставят за линией, по естественному направлению роста.</p>
+    </div>
+    <div class="adim" data-i="4">
+      <span class="sira">Этап 4</span>
+      <h2>Растёт двенадцать месяцев.</h2>
+      <div class="ay" id="ay">12-й месяц</div>
+      <label class="ay-kay"><span class="gizli">Выберите месяц</span><input type="range" id="ay-kay" min="0" max="12" step="1" value="12"></label>
+      <p>В первые недели волосы обычно выпадают. Новые появляются на третьем или четвёртом месяце. Результат формируется примерно за 12 месяцев; сроки индивидуальны.</p>
+    </div>
+
+    <p class="sahne-not">Иллюстративная анимация, не реальный пациент.</p>
+    <div class="ray" aria-hidden="true"><i id="ray"></i></div>
+  </div>
+</section>
+
+<div class="marquee" data-overflow-ok>
+  <div class="marquee-inner">
+    <span>Пересадка волос FUE</span><span>Пересадка волос DHI</span><span>Пересадка волос у женщин</span><span>Пересадка бороды</span><span>Пересадка бровей</span><span>Наблюдение после процедуры</span>
+    <span aria-hidden="true">Пересадка волос FUE</span><span aria-hidden="true">Пересадка волос DHI</span><span aria-hidden="true">Пересадка волос у женщин</span><span aria-hidden="true">Пересадка бороды</span><span aria-hidden="true">Пересадка бровей</span><span aria-hidden="true">Наблюдение после процедуры</span>
+  </div>
+</div>
+
+<section class="ozlem" id="ozlem">
+  <div class="ic">
+    <h2 data-split>Знакомьтесь: <em>Özlem Çakar.</em></h2>
+    <div class="oz-foto" data-clip><img src="../img/ozlem-portre.webp" width="900" height="1180" loading="lazy" decoding="async" alt="Özlem Çakar, turuncu forması ve desenli bonesiyle masasında oturuyor"></div>
+    <div class="oz-yan">
+      <div data-reveal>
+        <p class="buyuk">Специалист по пересадке волос.</p>
+        <p>Пересадка волос не сводится к одной фотографии. Пропорции лица, направление роста, имеющиеся волосы и донорская зона оцениваются вместе.</p>
+      </div>
+      <dl class="yaklasim">
+        <div><dt>Предварительная оценка</dt><dd>Обсуждаем характер выпадения и ваши ожидания.</dd></div>
+        <div><dt>Оценка врача</dt><dd>Показания, метод, риски и план ухода рассматриваются индивидуально.</dd></div>
+        <div><dt>Контроль и наблюдение</dt><dd>Первое мытьё и последующие осмотры назначаются индивидуально.</dd></div>
+      </dl>
+      <figure class="oz-kucuk" data-speed="0.18">
+        <div class="oz-kucuk-foto" data-clip><img src="../img/ozlem-on-hat.webp" width="910" height="1080" loading="lazy" decoding="async" alt="Özlem Çakar, koltukta oturan bir kişinin ön hattını kalemle çiziyor"></div>
+        <figcaption>Разметка линии роста перед процедурой.</figcaption>
+      </figure>
+    </div>
+    <div class="oz-seri">
+      <figure><div class="oz-genis" data-clip><img src="../img/on-hat-kalem.webp" width="815" height="610" loading="lazy" decoding="async" alt="Özlem Çakar намечает карандашом линию роста, крупный план"></div><figcaption>Линию намечают карандашом, вручную.</figcaption></figure>
+      <figure><div class="oz-dik" data-clip><img src="../img/planlama-arkadan.webp" width="1000" height="1218" loading="lazy" decoding="async" alt="Özlem Çakar, arkası dönük oturan kişinin tepe bölgesini kalemle işaretliyor"></div><figcaption>Планирование зоны макушки.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ted" id="tedaviler">
+  <div class="ic">
+    <h2 data-split>Процедуры</h2>
+    <ul>
+      <li><a href="peresadka-volos-fue/index.html"><span class="t-ad" style="view-transition-name:t-fue-sac-ekimi">Пересадка волос FUE</span><span class="t-ne">Мужчины и женщины</span></a></li>
+      <li><a href="peresadka-volos-dhi/index.html"><span class="t-ad" style="view-transition-name:t-dhi-sac-ekimi">Пересадка волос DHI</span><span class="t-ne">Техника с имплантером</span></a></li>
+      <li><a href="peresadka-volos-u-zhenshchin/index.html"><span class="t-ad" style="view-transition-name:t-kadin-sac-ekimi">Пересадка волос у женщин</span><span class="t-ne">Поредение и линия роста</span></a></li>
+      <li><a href="peresadka-borody/index.html"><span class="t-ad" style="view-transition-name:t-sakal-ekimi">Пересадка бороды</span><span class="t-ne">Участки с пробелами</span></a></li>
+      <li><a href="peresadka-brovey/index.html"><span class="t-ad" style="view-transition-name:t-kas-ekimi">Пересадка бровей</span><span class="t-ne">Густота</span></a></li>
+      <li><a href="posle-peresadki-volos/index.html"><span class="t-ad" style="view-transition-name:t-sac-ekimi-sonrasi">После пересадки</span><span class="t-ne">Месяц за месяцем</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sonuc" id="sonuc">
+  <div class="ic">
+    <h2 data-split>Когда смотрите на результат.</h2>
+    <ul>
+      <li>Сняты ли оба фото при одинаковом свете и под одним углом?</li>
+      <li>Указаны ли даты процедуры и съёмки?</li>
+      <li>Указано ли число графтов?</li>
+      <li>Прошло ли не менее 12 месяцев?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sss" id="sss">
+  <div class="ic">
+    <div class="sss-bas"><h2 data-split>Частые вопросы</h2><p>Если вашего вопроса здесь нет, напишите инфо-ассистенту.</p><button class="dugme" type="button" data-asistan>Открыть ассистента</button></div>
+    <div>
+      <details><summary>Кому подходит пересадка волос?</summary><p>Её рассматривают при достаточной донорской зоне и известной причине выпадения. Окончательное решение принимает врач на осмотре.</p></details>
+      <details><summary>Что лучше: FUE или DHI?</summary><p>Ни один метод не лучше для всех. В обоих графты берут по одному; различие в способе пересадки. Выбор зависит от зоны поредения и имеющихся волос.</p></details>
+      <details><summary>Можно ли определить число графтов по фото?</summary><p>Фото дают предварительное представление. Точное число становится известно после измерения донорской зоны на осмотре.</p></details>
+      <details><summary>Когда растут пересаженные волосы?</summary><p>В первые недели волосы выпадают. Новые обычно появляются на третьем или четвёртом месяце, результат формируется примерно за 12 месяцев.</p></details>
+      <details><summary>Что отправить для предварительной оценки?</summary><p>Достаточно трёх чётких фото: спереди, сверху и сзади. Укажите также заболевания и принимаемые лекарства.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="karsilama" id="karsilama">
+  <div class="ic">
+    <div class="kar-bas"><h2 data-split>Когда вы прилетаете в Стамбул.</h2><p>Если вы едете из-за рубежа или другого города, встречу и проживание организуют заранее.</p></div>
+    <ol class="rota">
+      <li data-reveal><h3>Аэропорт</h3><p>Вас встречают в аэропорту после посадки.</p></li>
+      <li data-reveal><h3>Проживание</h3><p>Проживание организуют до вашего приезда.</p></li>
+      <li data-reveal><h3>Клиника</h3><p>Здесь планируют консультацию и день процедуры.</p></li>
+    </ol>
+    <p class="kar-not">Отель, число ночей и трансфер уточняются при консультации.</p>
+  </div>
+</section>
+
+<section class="iletisim" id="iletisim">
+  <div class="ic">
+    <h2 data-split>Спереди, сверху, сзади.</h2>
+    <p>Сделайте три фото и отправьте в WhatsApp. Мы напишем, подходит ли вам процедура и сколько примерно нужно графтов.</p>
+    <form class="randevu" id="randevu" novalidate>
+      <div class="alan"><label for="r-ad">Ваше имя</label><input id="r-ad" name="ad" autocomplete="given-name" maxlength="40"></div>
+      <div class="alan"><label for="r-tarih">Желаемая дата</label><input id="r-tarih" name="tarih" type="date"></div>
+      <div class="alan konu"><label for="konu">О чём вы хотите написать?</label>
+        <select id="konu"><option>Пересадка волос</option><option>Методы FUE и DHI</option><option>Пересадка волос у женщин</option><option>Пересадка бороды и бровей</option><option>Восстановление и наблюдение</option><option>Встреча и проживание</option></select></div>
+      <a class="dugme acik-zemin" data-magnetic id="wa-ana" href="https://wa.me/905530220785" target="_blank" rel="noopener">Отправить запрос в WhatsApp</a>
+      <p class="kucuk">Введённые данные не сохраняются на сайте, а только добавляются в ваше сообщение WhatsApp.</p>
+    </form>
+    <p class="tel">0553 022 07 85</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ic">
+    <nav class="alt-nav" aria-label="Страницы процедур"><a href="peresadka-volos-fue/index.html">Пересадка волос FUE</a><a href="peresadka-volos-dhi/index.html">Пересадка волос DHI</a><a href="peresadka-volos-u-zhenshchin/index.html">Пересадка волос у женщин</a><a href="peresadka-borody/index.html">Пересадка бороды</a><a href="peresadka-brovey/index.html">Пересадка бровей</a><a href="posle-peresadki-volos/index.html">После пересадки</a></nav>
+    <p><strong>Jewel Hair Clinic</strong> · Özlem Çakar · <span>Специалист по пересадке волос</span> · 0553 022 07 85</p>
+    <p>[АДРЕС КЛИНИКИ], Стамбул</p>
+    <p>Информация на сайте носит общий характер и не заменяет осмотр. Результаты любых хирургических и инвазивных процедур индивидуальны.</p>
+    <p>Design: Atölye K Dizayn. Üç boyutlu baş modeli: Lee Perry-Smith, CC BY 3.0.</p>
+  </div>
+</footer>
+
+<div class="hizli">
+  <button class="hizli-soru" type="button" data-asistan>Задать вопрос</button>
+  <a class="hizli-wa" href="https://wa.me/905530220785" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.4-4.2A7.5 7.5 0 1 1 9 18.3z"/><path d="M9.5 9.5h5M9.5 12.5h3"/></svg><span>WhatsApp</span></a>
+</div>
+<dialog class="asistan" id="asistan" aria-labelledby="as-baslik">
+  <div class="as-ust"><div><strong id="as-baslik">Инфо-ассистент</strong><span>Автоматические общие ответы</span></div><button type="button" id="as-kapat" aria-label="Kapat">×</button></div>
+  <p class="as-not">Это автоматический ассистент, а не живой сотрудник. Не указывайте здесь личные медицинские данные и не отправляйте фото.</p>
+  <div class="as-log" id="as-log" aria-live="polite"></div>
+  <div class="as-hizli" id="as-hizli">
+    <button type="button" data-konu="yontem">FUE / DHI</button><button type="button" data-konu="iyilesme">Восстановление</button><button type="button" data-konu="fiyat">Цена</button><button type="button" data-konu="karsilama">Встреча</button><button type="button" data-konu="gorusme">Консультация</button>
+  </div>
+  <form id="as-form"><label class="gizli" for="as-girdi">Ваш вопрос</label><input id="as-girdi" maxlength="180" placeholder="Genel sorunuzu yazın" autocomplete="off"><button class="dugme" type="submit">Отправить</button></form>
+  <a class="as-wa" id="as-wa" href="https://wa.me/905530220785" target="_blank" rel="noopener">Напишите об этом Özlem Çakar в WhatsApp</a>
+</dialog>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+/* ===== HAREKET KATMANI ===== */
+{
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fail = () => root.classList.remove('js-motion');
+try {
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) throw 'no-motion';
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.defaults({ ease: 'expo.out', duration: 0.9 });
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  let lenis = null;
+  if (fine && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return; e.preventDefault();
+    lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  const splitAll = () => document.querySelectorAll('[data-split]').forEach(el => {
+    (window.__splits = window.__splits || []).push(SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit(self) {
+      gsap.set(el, { visibility: 'visible' });
+      const inHero = !!el.closest('.hero');
+      return gsap.from(self.lines, { yPercent: 110, duration: 1.2, stagger: 0.09, delay: inHero ? 0.15 : 0,
+        scrollTrigger: inHero ? undefined : { trigger: el, start: 'top 85%', once: true } });
+    }}));
+  });
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => { splitAll(); ScrollTrigger.refresh(); });
+
+  gsap.set('[data-reveal]', { y: 28 });
+  ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true,
+    onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, stagger: 0.08, delay: 0.25 }) });
+
+  document.querySelectorAll('[data-clip]').forEach(el => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 82%', once: true } });
+    tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
+      .from(el.firstElementChild, { scale: 1.25, duration: 1.8, ease: 'expo.out' }, 0);
+  });
+
+  document.querySelectorAll('[data-speed]').forEach(el => {
+    gsap.to(el, { yPercent: () => -parseFloat(el.dataset.speed) * 60, ease: 'none',
+      scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  if (fine) document.querySelectorAll('[data-magnetic]').forEach(el => {
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
+      xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
+    el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+  });
+
+  const header = document.querySelector('header');
+  if (header) ScrollTrigger.create({ start: 120, end: 'max', onUpdate: s => header.classList.toggle('is-hidden', s.direction === 1) });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+} catch (e) { fail(); if (e !== 'no-motion') console.error(e); }
+}
+</script>
+
+<script>window.__SAYFA_DIL="ru";window.__DIL_YOL={tr:"../index.html",en:"../en/index.html",de:"../de/index.html",ru:"../ru/index.html",ar:"../ar/index.html"}</script>
+<script src="../diller.js"></script>
+<script>
+/* ===== DİLLER, İLETİŞİM MERKEZİ VE BİLGİ ASİSTANI ===== */
+{
+const SAYFA = document.querySelector('.sayfa'), ROWS = window.__DIL || [], COL = { tr: 0, en: 1, de: 2, ru: 3, ar: 4 }, IDX = new Map();
+ROWS.forEach(r => r.forEach(t => { if (!IDX.has(t)) IDX.set(t, r); }));
+let dil = 'tr';
+const X = () => (window.__DILX || {})[dil] || window.__DILX.tr;
+const WA = "https://wa.me/905530220785", wa = k => WA + '?text=' + encodeURIComponent(X().wa.replace('{k}', k));
+const konu = document.getElementById('konu'), waAna = document.getElementById('wa-ana'), dilSec = document.getElementById('dil');
+const rAd = document.getElementById('r-ad'), rTarih = document.getElementById('r-tarih');
+try { rTarih.min = new Date().toISOString().slice(0, 10); } catch (e) {}
+const konuYaz = () => { let m = X().wa.replace('{k}', konu.value); const ad = rAd.value.trim().slice(0, 40);
+  if (ad) m += X().ad.replace('{ad}', ad);
+  if (rTarih.value) { const t = new Date(rTarih.value + 'T12:00:00'); if (!isNaN(t)) m += X().tarih.replace('{t}', t.toLocaleDateString(dil, { day: 'numeric', month: 'long', year: 'numeric' })); }
+  waAna.href = WA + '?text=' + encodeURIComponent(m); };
+[konu, rAd, rTarih].forEach(e => { e.addEventListener('input', konuYaz); e.addEventListener('change', konuYaz); });
+document.getElementById('randevu').addEventListener('submit', e => { e.preventDefault(); konuYaz(); waAna.click(); }); konuYaz();
+const d = document.getElementById('asistan'), log = document.getElementById('as-log'), girdi = document.getElementById('as-girdi'), asWa = document.getElementById('as-wa');
+let mesgul = false, acan = null;
+const balon = (t, ben) => { const p = document.createElement('p'); p.className = ben ? 'ben' : 'o'; p.textContent = t; log.appendChild(p); log.scrollTop = log.scrollHeight; };
+const KURAL = [
+  ['saglik', /(ağrı|agri|kanama|enfeksiyon|ilaç|ilac|hastalık|hastalik|acil|ateş|pain|bleed|infect|medic|emergency|fever|schmerz|blutung|infektion|medikament|notfall|fieber|боль|кровотеч|инфекц|лекарств|температур|ألم|نزيف|عدوى|دواء|طوارئ|حمى)/],
+  ['karsilama', /(havaliman|havaalan|otel|konakla|transfer|karşıla|airport|hotel|pickup|accommodat|flughafen|unterkunft|abholung|аэропорт|отел|прожив|трансфер|مطار|فندق|إقامة|استقبال)/],
+  ['fiyat', /(fiyat|ücret|ucret|maliyet|ne kadar|para|price|cost|fee|how much|preis|kosten|цена|стоим|сколько|سعر|تكلفة|بكم)/],
+  ['gorusme', /(randevu|görüşme|gorusme|rezervasyon|saat|appointment|consult|book|termin|beratung|запис|консультац|موعد|استشارة|حجز)/],
+  ['yontem', /(fue|dhi|safir|yöntem|yontem|teknik|method|technique|methode|technik|метод|техник|طريقة|تقنية)/],
+  ['iyilesme', /(iyileş|iyiles|bakım|bakim|süreç|surec|dökül|dokul|kaç ay|sonuç|sonuc|recover|heal|shed|result|month|heilung|ausfall|ergebnis|monat|восстанов|выпад|результат|месяц|تعاف|تساقط|نتيجة|شهر)/],
+  ['bolge', /(sakal|kaş|kadın|kadin|greft|beard|eyebrow|women|graft|bart|augenbrau|frau|бород|бров|женщ|графт|لحية|حواجب|نساء|بصيل)/],
+  ['ozlem', /(özlem|ozlem|canlı|canli|görevli|temsilci|insan|whatsapp|iletişim|iletisim|telefon|contact|phone|human|kontakt|mensch|связ|телефон|человек|تواصل|هاتف|واتساب)/],
+  ['merhaba', /(merhaba|selam|hello|hallo|здравств|привет|مرحبا|السلام)/]];
+const konuYanit = id => { if (id !== 'merhaba') asWa.href = wa(X()['k_' + id] || X().k_genel); return X()['a_' + id] || X().a_genel; };
+const yanit = m => { const s = m.toLowerCase() + ' ' + m.toLocaleLowerCase('tr-TR'); for (const [id, re] of KURAL) if (re.test(s)) return konuYanit(id); return konuYanit('genel'); };
+const cevapla = (soru, y) => { if (mesgul) return; balon(soru, true); mesgul = true; setTimeout(() => { balon(y, false); mesgul = false; }, 450); };
+const sor = v => { v = String(v).trim().slice(0, 180); if (v && !mesgul) cevapla(v, yanit(v)); };
+const ac = e => { acan = e.currentTarget; if (!log.childElementCount) balon(X().selam, false); if (!d.open) d.show(); girdi.focus({ preventScroll: true }); };
+document.querySelectorAll('[data-asistan]').forEach(b => b.addEventListener('click', ac));
+document.getElementById('as-kapat').addEventListener('click', () => { d.close(); if (acan && acan.offsetParent !== null) acan.focus(); });
+d.addEventListener('keydown', e => { if (e.key === 'Escape') d.close(); });
+document.getElementById('as-hizli').addEventListener('click', e => { const b = e.target.closest('[data-konu]'); if (b && !mesgul) cevapla(b.textContent, konuYanit(b.dataset.konu)); });
+document.getElementById('as-form').addEventListener('submit', e => { e.preventDefault(); sor(girdi.value); girdi.value = ''; });
+
+/* Dil değişimi: sayfadaki metinler sözlükten değiştirilir */
+const FONT = { ru: ['Unbounded:wght@400..900'], ar: ['Noto+Kufi+Arabic:wght@400;700;800', 'Noto+Sans+Arabic:wght@400;500;600'] };
+const dilUygula = k => {
+  if (!(k in COL)) k = 'tr';
+  (window.__splits || []).forEach(sp => { try { sp.revert(); } catch (e) {} }); window.__splits = [];
+  document.querySelectorAll('[data-split]').forEach(e => { e.style.visibility = 'visible'; });
+  (FONT[k] || []).forEach(fam => { if (document.querySelector('link[data-f="' + fam + '"]')) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.f = fam; l.href = 'https://fonts.googleapis.com/css2?family=' + fam + '&display=swap'; document.head.appendChild(l); });
+  const w = document.createTreeWalker(SAYFA, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n => { const p = n.parentElement; if (!p || p.closest('script,style,.as-log,#ay,.dil')) return;
+    const v = n.nodeValue, key = v.replace(/\s+/g, ' ').trim(); if (!key) return; const r = IDX.get(key);
+    if (r) n.nodeValue = v.match(/^\s*/)[0] + r[COL[k]] + v.match(/\s*$/)[0]; });
+  dil = k; SAYFA.lang = k; SAYFA.dir = k === 'ar' ? 'rtl' : 'ltr'; document.documentElement.lang = k;
+  girdi.placeholder = X().ph; log.textContent = '';
+  if (!window.__DIL_YOL) document.querySelectorAll('.ted a, .alt-nav a').forEach(a => { if (!a.dataset.tr) a.dataset.tr = a.getAttribute('href'); a.setAttribute('href', k === 'tr' ? a.dataset.tr : '#iletisim'); });
+  window.__ayFmt = n => [n + '. ay', 'Month ' + n, 'Monat ' + n, n + '-й месяц', 'الشهر ' + n][COL[k]];
+  konuYaz(); dilSec.value = k; if (!window.__DIL_YOL) try { localStorage.setItem('dil', k); } catch (e) {}
+  window.ScrollTrigger && ScrollTrigger.refresh();
+};
+const YOL = window.__DIL_YOL || null;
+dilSec.addEventListener('change', () => { const k = dilSec.value; if (YOL && YOL[k]) location.href = YOL[k]; else dilUygula(k); });
+window.__dilUygula = dilUygula;
+let ilk = window.__SAYFA_DIL || null;
+if (!ilk && !YOL) { ilk = (location.hash || '').slice(1); if (!(ilk in COL)) { ilk = null; try { ilk = localStorage.getItem('dil'); } catch (e) {} } }
+if (ilk && ilk !== 'tr' && ilk in COL) dilUygula(ilk);
+}
+</script>
+
+<script src="../bas.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* ===== ÜÇ BOYUTLU SAHNE ===== */
+const root = document.documentElement, sahne = document.querySelector('.sahne'), ic = sahne.querySelector('.sahne-ic');
+const canvas = document.getElementById('bas'), adimlar = [...ic.querySelectorAll('.adim')];
+const yedek = () => { root.classList.remove('has3d'); adimlar.forEach(a => { a.hidden = false; }); window.ScrollTrigger && ScrollTrigger.refresh(); };
+
+(async () => {
+if (!root.classList.contains('has3d')) return;
+try {
+  if (!window.__BAS) throw new Error('model yok');
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const mobil = matchMedia('(max-width: 820px)').matches;
+  const D = Math.PI / 180, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  let dpr = Math.min(devicePixelRatio || 1, mobil ? 1.5 : 2);
+  renderer.setPixelRatio(dpr);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 0.5, 80);
+  scene.add(new THREE.HemisphereLight(0xd6ebe5, 0x0c3b38, 1.0));
+  const anaIsik = new THREE.DirectionalLight(0xfff0de, 2.7); anaIsik.position.set(-4, 6, 7); scene.add(anaIsik);
+  const kenarIsik = new THREE.DirectionalLight(0x9fe3d5, 2.2); kenarIsik.position.set(5, 3, -7); scene.add(kenarIsik);
+  const dolgu = new THREE.DirectionalLight(0xffc29a, 0.55); dolgu.position.set(6, -1, 4); scene.add(dolgu);
+
+  const bin = Uint8Array.from(atob(window.__BAS.glb), c => c.charCodeAt(0)).buffer;
+  const gltf = await new Promise((res, rej) => new GLTFLoader().parse(bin, '', res, rej));
+  let mesh; gltf.scene.traverse(o => { if (o.isMesh) mesh = o; });
+  const nrm = await new THREE.TextureLoader().loadAsync(window.__BAS.nrm);
+  mesh.material = new THREE.MeshStandardMaterial({ color: 0xc99d87, roughness: 0.6, metalness: 0, normalMap: nrm, normalScale: new THREE.Vector2(0.85, 0.85) });
+  const C = V(-0.07, 2.15, 0.05);                       // kafatası merkezi (model koordinatı)
+  const pivot = new THREE.Group(); scene.add(pivot);
+  mesh.position.copy(C).multiplyScalar(-1); mesh.scale.set(1, 1, 1); pivot.add(mesh);
+
+  /* Bölgeler: a = öne göre açı (derece), dönen değer = saç sınırının yükseklik açısı */
+  const SEKIL = { yuvarlak: [26, 7, 12], duz: [27.5, 2, 20], m: [24.5, 13.5, 8] }; let sk = SEKIL.yuvarlak;
+  const alt = a => a <= 45 ? sk[0] + sk[1] * sm(sk[2], 45, a) : a <= 80 ? mix(sk[0] + sk[1], -6, sm(45, 80, a)) : mix(-6, -42, sm(80, 125, a));
+  const ust = a => a <= 45 ? alt(a) : mix(alt(a), 40, sm(45, 85, a));
+  const bolge = p => {
+    const dx = p.x - C.x, dy = p.y - C.y, dz = p.z - C.z, r = Math.hypot(dx, dy, dz);
+    const phi = Math.asin(dy / r) / D, a = Math.abs(Math.atan2(dx, dz)) / D;
+    if (phi < alt(a) + (Math.random() - .5) * (a < 50 ? 1.4 : 5)) return -1;
+    if (Math.abs(dx) > 1.6 && p.y < 1.9 && a > 60 && a < 120) return -1;          // kulak
+    if (phi + (Math.random() - .5) * 8 < ust(a)) return a > 112 && phi > -30 && phi < 10 ? 2 : 0;
+    return 1;
+  };
+
+  /* Yüzeyden rastgele nokta örnekleme */
+  const geo = mesh.geometry, P = geo.attributes.position, N = geo.attributes.normal, I = geo.index;
+  const tri = [], cum = []; let top = 0;
+  const va = V(), vb = V(), vc = V(), t1 = V(), t2 = V(), sp = V(), sn = V();
+  for (let i = 0; i < I.count; i += 3) {
+    const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2);
+    va.fromBufferAttribute(P, a); vb.fromBufferAttribute(P, b); vc.fromBufferAttribute(P, c);
+    if (Math.max(va.y, vb.y, vc.y) < 0.3 || Math.abs(va.x) > 2.3) continue;
+    top += t1.subVectors(vb, va).cross(t2.subVectors(vc, va)).length() * 0.5; tri.push(a, b, c); cum.push(top);
+  }
+  const ornek = () => {
+    const r = Math.random() * top; let lo = 0, hi = cum.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
+    const a = tri[lo * 3], b = tri[lo * 3 + 1], c = tri[lo * 3 + 2];
+    let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v;
+    sp.set(0, 0, 0).addScaledVector(va.fromBufferAttribute(P, a), w).addScaledVector(vb.fromBufferAttribute(P, b), u).addScaledVector(vc.fromBufferAttribute(P, c), v);
+    sn.set(0, 0, 0).addScaledVector(va.fromBufferAttribute(N, a), w).addScaledVector(vb.fromBufferAttribute(N, b), u).addScaledVector(vc.fromBufferAttribute(N, c), v).normalize();
+  };
+
+  const sacMat = new THREE.ShaderMaterial({ uniforms: { uGrow: { value: 0 } }, transparent: true,
+    vertexShader: `attribute vec3 aDir; attribute vec3 aNrm; attribute float aLen, aSeed, aZone, aT; uniform float uGrow; varying float vT, vL, vA;
+      void main(){ float g = aZone < .5 ? 1. : smoothstep(aSeed*.45, aSeed*.45+.55, uGrow);
+        vec3 p = position + aDir*aLen*aT*g; vT = aT; vA = aZone < .5 ? 1. - aZone*2.2 : smoothstep(0., .06, g);
+        vec3 n = normalize(normalMatrix*aNrm); vL = .5 + .5*max(dot(n, normalize(vec3(-.35,.6,.72))), 0.) + .35*pow(1.-max(n.z,0.), 2.);
+        gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+    fragmentShader: `varying float vT, vL, vA; void main(){ vec3 c = mix(vec3(.075,.05,.04), vec3(.23,.16,.115), vT)*vL; gl_FragColor = vec4(c, vA); }` });
+  const kokMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uExtract: { value: 0 }, uFly: { value: 0 }, uFade: { value: 0 }, uPx: { value: 100 }, uTime: { value: 0 }, uC: { value: C } },
+    vertexShader: `attribute vec3 aTo; attribute float aSeed; uniform float uExtract, uFly, uFade, uPx, uTime; uniform vec3 uC; varying float vG;
+      void main(){ float u = (uFly - aSeed*.7)/.3; float t = clamp(u,0.,1.); float e = t*t*(3.-2.*t);
+        vec3 m = (position+aTo)*.5; vec3 mid = uC + normalize(m-uC)*3.5;
+        vec3 p = mix(mix(position,mid,e), mix(mid,aTo,e), e);
+        float ucus = step(.001,t)*step(t,.999), patla = u > 1. ? exp(-(u-1.)*4.5) : 0.;
+        float gorunur = smoothstep(aSeed*.8, aSeed*.8+.2, uExtract);
+        float boy = .55 + .25*sin(uTime*3.+aSeed*40.)*(1.-step(.001,t)) + .9*ucus + 1.9*patla;
+        vG = gorunur*(1.-uFade)*(.55 + .45*ucus + .7*patla);
+        vec4 mv = modelViewMatrix*vec4(p + normalize(p-uC)*.03,1.); gl_Position = projectionMatrix*mv; gl_PointSize = uPx*boy/(-mv.z); }`,
+    fragmentShader: `varying float vG; void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,0.,d); a *= a;
+      gl_FragColor = vec4((vec3(1.,.5,.2)*a + vec3(1.,.92,.8)*pow(a,5.))*vG, a*vG); }` });
+  const hatMat = new THREE.MeshBasicMaterial({ color: 0xf5f0e6, transparent: true, toneMapped: false });
+  const HS = 150, sac = new THREE.LineSegments(new THREE.BufferGeometry(), sacMat), hatCizgi = new THREE.Mesh(new THREE.BufferGeometry(), hatMat), kokler = new THREE.Points(new THREE.BufferGeometry(), kokMat);
+  sac.frustumCulled = false; kokler.frustumCulled = false; mesh.add(sac, hatCizgi, kokler);
+  const ucDoku = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,240,215,.75)'); r.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const uc = new THREE.Sprite(new THREE.SpriteMaterial({ map: ucDoku, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false })); uc.scale.setScalar(0.36); uc.visible = false; mesh.add(uc);   // kalem ucu
+  const nE = mobil ? 17000 : 34000, nR = mobil ? 11000 : 22000, nT = nE + nR;
+  const rc = new THREE.Raycaster(), isinBas = V(), d2 = V(); let yarim = false;
+  const renk = new Float32Array(P.count * 3); geo.setAttribute('color', new THREE.BufferAttribute(renk, 3)); mesh.material.vertexColors = true; mesh.material.needsUpdate = true;
+
+  /* Saç telleri, ön hat çizgisi ve kökler. Ön hat biçimi değişince yeniden kurulur. */
+  let kurSira = 0;
+  const kur = async () => { const benim = ++kurSira; let t0 = performance.now();
+    const aPos = new Float32Array(nT * 6), aDir = new Float32Array(nT * 6), aNrm = new Float32Array(nT * 6);
+    const aLen = new Float32Array(nT * 2), aSeed = new Float32Array(nT * 2), aZone = new Float32Array(nT * 2), aT = new Float32Array(nT * 2);
+    const verici = [], alici = []; let e = 0, r = 0, k = 0, guard = 0;
+    const akis = V(), d = V();
+    while ((e < nE || r < nR) && guard++ < 1500000) {
+      if ((guard & 2047) === 0 && performance.now() - t0 > 9) { await new Promise(q => setTimeout(q, 0)); if (benim !== kurSira) return; t0 = performance.now(); }
+      ornek(); let z = bolge(sp); if (z < 0) continue;
+      let kisa = 1;
+      if (z === 1 && Math.random() < 0.035) { z = 0; kisa = 0.4; }
+      if (z === 1) { if (r >= nR) continue; r++; if (alici.length < 4000) alici.push(sp.x, sp.y, sp.z); }
+      else { if (e >= nE) continue; e++; if (z === 2 && verici.length < 6000) verici.push(sp.x, sp.y, sp.z); }
+      akis.set(0, -0.85, -0.5); akis.addScaledVector(sn, -akis.dot(sn));
+      d.copy(sn).multiplyScalar(0.6).addScaledVector(akis, 0.75);
+      d.x += (Math.random() - .5) * .35; d.y += (Math.random() - .5) * .35; d.z += (Math.random() - .5) * .35; d.normalize();
+      const len = (z === 1 ? 0.2 + Math.random() * 0.1 : 0.16 + Math.random() * 0.1) * kisa, seed = Math.random();
+      for (let j = 0; j < 2; j++) {
+        const o = (k * 2 + j) * 3, q = k * 2 + j;
+        aPos[o] = sp.x; aPos[o + 1] = sp.y; aPos[o + 2] = sp.z; aDir[o] = d.x; aDir[o + 1] = d.y; aDir[o + 2] = d.z; aNrm[o] = sn.x; aNrm[o + 1] = sn.y; aNrm[o + 2] = sn.z;
+        aLen[q] = len; aSeed[q] = seed; aZone[q] = z === 1 ? 1 : kisa < 1 ? 0.33 : 0; aT[q] = j;
+      }
+      k++;
+    }
+    const sacGeo = new THREE.BufferGeometry();
+    sacGeo.setAttribute('position', new THREE.BufferAttribute(aPos, 3)); sacGeo.setAttribute('aDir', new THREE.BufferAttribute(aDir, 3)); sacGeo.setAttribute('aNrm', new THREE.BufferAttribute(aNrm, 3));
+    sacGeo.setAttribute('aLen', new THREE.BufferAttribute(aLen, 1)); sacGeo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 1)); sacGeo.setAttribute('aZone', new THREE.BufferAttribute(aZone, 1)); sacGeo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+    sacGeo.setDrawRange(0, k * 2);
+    sac.geometry.dispose(); sac.geometry = sacGeo; if (yarim) sacGeo.setDrawRange(0, Math.floor(k / 2) * 2);
+
+    scene.updateMatrixWorld(true); const hat = [];
+    for (let th = -60; th <= 60; th += 2) {
+      const ph = (alt(Math.abs(th)) - 1) * D, t = th * D; d.set(Math.sin(t) * Math.cos(ph), Math.sin(ph), Math.cos(t) * Math.cos(ph));
+      isinBas.copy(C).addScaledVector(d, 8); mesh.localToWorld(isinBas);
+      rc.set(isinBas, d.clone().negate().transformDirection(mesh.matrixWorld));
+      const h = rc.intersectObject(mesh, false)[0]; if (h) hat.push(mesh.worldToLocal(h.point.clone()).addScaledVector(d, 0.025));
+    }
+    hatCizgi.geometry.dispose(); hatCizgi.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hat), HS, 0.022, 6, false);
+
+    const M = mobil ? 700 : 1300, gFrom = new Float32Array(M * 3), gTo = new Float32Array(M * 3), gSeed = new Float32Array(M);
+    const nv = verici.length / 3, na = alici.length / 3;
+    for (let i = 0; i < M; i++) {
+      const f = (Math.random() * nv | 0) * 3, t = (Math.random() * na | 0) * 3;
+      gFrom.set([verici[f], verici[f + 1], verici[f + 2]], i * 3); gTo.set([alici[t], alici[t + 1], alici[t + 2]], i * 3); gSeed[i] = Math.random();
+    }
+    const kokGeo = new THREE.BufferGeometry();
+    kokGeo.setAttribute('position', new THREE.BufferAttribute(gFrom, 3)); kokGeo.setAttribute('aTo', new THREE.BufferAttribute(gTo, 3)); kokGeo.setAttribute('aSeed', new THREE.BufferAttribute(gSeed, 1));
+    kokler.geometry.dispose(); kokler.geometry = kokGeo;
+
+    for (let i = 0; i < P.count; i++) {                 // saçlı deride hafif gölge
+      va.fromBufferAttribute(P, i); const dx = va.x - C.x, dy = va.y - C.y, dz = va.z - C.z, rr = Math.hypot(dx, dy, dz);
+      const phi = Math.asin(dy / rr) / D, a = Math.abs(Math.atan2(dx, dz)) / D; let w = 0;
+      if (!(Math.abs(dx) > 1.6 && va.y < 1.9 && a > 60 && a < 120)) w = sm(alt(a) - 2, alt(a) + 5, phi) * (1 - sm(ust(a) - 9, ust(a) + 3, phi));
+      const c = 1 - 0.4 * w; renk[i * 3] = c; renk[i * 3 + 1] = c * 0.97; renk[i * 3 + 2] = c * 0.95;
+    }
+    geo.attributes.color.needsUpdate = true;
+  };
+  await kur();
+
+  /* Kamera ve döner tabla: [ilerleme, dönüş, yükseklik açısı, uzaklık] */
+  const K = [[0, -0.55, 6, 13.4], [0.21, -0.22, 20, 11.4], [0.45, 3.02, 3, 12.2], [0.68, 5.95, 44, 12.4], [0.93, 5.74, 21, 13.2], [1, 5.7, 20, 13.2]];
+  let uzakCarp = 1, hedefY = -0.5;
+  const boyut = () => {
+    const w = ic.clientWidth, h = ic.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; uzakCarp = Math.max(1, 0.86 / cam.aspect);
+    if (w > 820) cam.setViewOffset(w, h, -w * 0.21, 0, w, h); else cam.setViewOffset(w, h, 0, h * 0.17, w, h);
+    cam.updateProjectionMatrix(); kokMat.uniforms.uPx.value = 0.24 * h * dpr / uzakCarp * (mobil ? 1.5 : 1);
+  };
+  const ay = document.getElementById('ay'), ray = document.getElementById('ray');
+  let zamanOz = null, kamOz = null, olcum = [], sonMs = 0, kalite = window.__kaliteKilit ? 0 : 2;
+  let aktif = 0, cizTam = false, ayElle = null, ayP = 0, surukle = 0, sHedef = 0, basX = null;
+  const ayKay = document.getElementById('ay-kay');
+  const adimGec = n => {
+    if (n === aktif) return; const eski = adimlar[aktif], yeni = adimlar[n]; aktif = n; ic.dataset.adim = n;
+    eski.classList.remove('acik'); setTimeout(() => { if (!eski.classList.contains('acik')) eski.hidden = true; }, 460);
+    yeni.hidden = false; void yeni.offsetWidth; yeni.classList.add('acik');
+  };
+  const uygula = (p, t) => {
+    let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
+    const A = K[i], B = K[i + 1], s = sm(A[0], B[0], p);
+    const el = (kamOz ? kamOz.el : mix(A[2], B[2], s)) * D, uz = (kamOz ? kamOz.uz : mix(A[3], B[3], s)) * uzakCarp, hy = kamOz ? kamOz.y : hedefY;
+    pivot.rotation.y = kamOz ? kamOz.rot : mix(A[1], B[1], s) + Math.sin(t * 0.5) * 0.035 + surukle;
+    cam.position.set(0, hy + Math.sin(el) * uz, Math.cos(el) * uz); cam.lookAt(0, hy, 0);
+    const ciz = cizTam ? 1 : cl((p - 0.12) / 0.16), buyu = ayElle ?? cl((p - 0.8) / 0.17);
+    hatCizgi.geometry.setDrawRange(0, Math.floor(ciz * HS) * 36);
+    const yol = hatCizgi.geometry.parameters && hatCizgi.geometry.parameters.path; uc.visible = !!yol && hatCizgi.visible && ciz > 0.005 && ciz < 0.995; if (uc.visible) uc.position.copy(yol.getPointAt(ciz)); hatMat.opacity = 1 - sm(0.1, 0.7, buyu);
+    kokMat.uniforms.uExtract.value = cl((p - 0.35) / 0.15); kokMat.uniforms.uFly.value = cl((p - 0.55) / 0.22);
+    kokMat.uniforms.uFade.value = sm(0, 0.4, buyu); kokMat.uniforms.uTime.value = t; sacMat.uniforms.uGrow.value = buyu;
+    adimGec(p < 0.1 ? 0 : p < 0.33 ? 1 : p < 0.545 ? 2 : p < 0.785 ? 3 : 4);
+    const m = window.__ayFmt ? window.__ayFmt(Math.round(buyu * 12)) : Math.round(buyu * 12) + '. ay'; if (ay.textContent !== m) ay.textContent = m;
+    if (ayElle === null && document.activeElement !== ayKay) ayKay.value = Math.round(buyu * 12);
+    ray.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+
+  let hedef = 0, simdi = 0, gorunur = true, sabit = null;
+  const olc = () => { const b = sahne.getBoundingClientRect(), yol = b.height - innerHeight; hedef = yol > 0 ? cl(-b.top / yol) : 0;
+    if (ayElle !== null && Math.abs(hedef - ayP) > 0.02) ayElle = null; if (cizTam && (hedef < 0.1 || hedef > 0.33)) cizTam = false; };
+  addEventListener('scroll', olc, { passive: true });
+  addEventListener('resize', () => { boyut(); olc(); });
+  new IntersectionObserver(en => { gorunur = en[0].isIntersecting; }).observe(sahne);
+  const kare = ms => {
+    requestAnimationFrame(kare); if (!gorunur && sabit === null) return;
+    simdi += ((sabit ?? hedef) - simdi) * (sabit === null ? 0.085 : 1); surukle += (sHedef - surukle) * 0.14;
+    if (kalite > 0 && gorunur) {                        // yavaş cihazda sahneyi hafiflet
+      if (sonMs) olcum.push(ms - sonMs); sonMs = ms;
+      if (olcum.length >= 45) { olcum.sort((a, b) => a - b); const orta = olcum[22]; olcum = [];
+        if (orta > 42) { kalite--; if (kalite === 1) { dpr = 1; renderer.setPixelRatio(1); boyut(); } else { yarim = true; sac.geometry.setDrawRange(0, Math.floor(sac.geometry.attributes.position.count / 4) * 2); } } else kalite = 0; }
+    }
+    uygula(simdi, zamanOz ?? ms / 1000); renderer.render(scene, cam);
+  };
+
+  adimlar.forEach((a, i) => { a.hidden = i !== 0; });
+  root.classList.add('has3d'); boyut(); olc(); simdi = hedef; uygula(simdi, 0); renderer.render(scene, cam);
+  window.__sahneHazir = true; ic.classList.add('hazir');
+  const ekCizgi = [];
+  window.__sahne = { poz: p => { sabit = p; }, zaman: t => { zamanOz = t; }, ic: { THREE, mesh, scene, cam, pivot, C, D, sacMat, hatMat, kokMat, sac, hatCizgi, kokler },
+    serbest: () => { sabit = null; kamOz = null; ekCizgi.splice(0).forEach(m => { mesh.remove(m); m.geometry.dispose(); }); hatCizgi.visible = kokler.visible = true; },
+    ozel: o => { sabit = o.p ?? 0; kamOz = o; hatCizgi.visible = kokler.visible = !o.sade; uygula(sabit, 0);
+      (o.cizgiler || []).forEach(L => { scene.updateMatrixWorld(true); const pts = [];
+        L.forEach(([th, ph]) => { const t = th * D, fi = ph * D; d2.set(Math.sin(t) * Math.cos(fi), Math.sin(fi), Math.cos(t) * Math.cos(fi)); isinBas.copy(C).addScaledVector(d2, 8); mesh.localToWorld(isinBas);
+          rc.set(isinBas, d2.clone().negate().transformDirection(mesh.matrixWorld)); const h = rc.intersectObject(mesh, false)[0]; if (h) pts.push(mesh.worldToLocal(h.point.clone()).addScaledVector(d2, 0.03)); });
+        if (pts.length > 2) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.02, 6, false), hatMat.clone()); m.material.opacity = 1; mesh.add(m); ekCizgi.push(m); } }); } };
+  /* Etkileşim: başı sürükle, ön hat biçimini seç, ayı kaydır */
+  canvas.addEventListener('pointerdown', e => { basX = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', e => { if (basX === null) return; sHedef = cl(sHedef + (e.clientX - basX) * 0.008, -2.4, 2.4); basX = e.clientX; });
+  const birak = () => { basX = null; sHedef = 0; canvas.style.cursor = ''; };
+  canvas.addEventListener('pointerup', birak); canvas.addEventListener('pointercancel', birak);
+  const sekilDugme = [...ic.querySelectorAll('[data-sekil]')];
+  sekilDugme.forEach(b => b.addEventListener('click', () => { sk = SEKIL[b.dataset.sekil] || SEKIL.yuvarlak; kur(); cizTam = true; sekilDugme.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+  ayKay.addEventListener('input', () => { ayElle = ayKay.value / 12; ayP = hedef; });
+  window.ScrollTrigger && ScrollTrigger.refresh();
+  requestAnimationFrame(kare);
+} catch (err) { console.warn('3B sahne açılamadı, yedek görünüme geçildi:', err); yedek(); }
+})();
+</script>
+
+</body>
+</html>
